@@ -1,4 +1,4 @@
-// Dirección del despliegue actual de POLIFUSION CRM.
+// Configuración de POLIFUSION CRM MOVIL
 window.POLIFUSION_CONFIG = {
-  appUrl: "https://script.google.com/macros/s/AKfycbwKnC1gGxMYnVjIc_vYa_HMNVFnGXm4M45K1tKY5oQgHaRn_HISb2Uk8fGqXlcHDgWc/exec"
+  appUrl: "https://script.google.com/macros/s/AKfycbzSXdLNpB5ikGO-_fMDC32krhaDQJDwg4oAAwo3I-Xid1hccOVMZlTtY-cFGkiNHJAS/exec"
 };
