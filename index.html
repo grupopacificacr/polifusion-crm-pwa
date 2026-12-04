@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#102b46">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="POLIFUSION CRM">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+  <link rel="icon" href="./icons/icon-192.png">
+  <title>POLIFUSION CRM</title>
+  <style>
+    :root { color-scheme: light; }
+    * { box-sizing: border-box; }
+    html, body { margin:0; width:100%; height:100%; overflow:hidden; background:#102b46; }
+    body { padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
+    #app { width:100%; height:100%; border:0; display:block; background:#fff; }
+    #setup { display:none; min-height:100%; padding:28px; color:#fff; font:16px/1.5 system-ui,sans-serif; }
+    #setup h1 { font-size:24px; margin:0 0 12px; }
+    #setup code { overflow-wrap:anywhere; color:#ffcf33; }
+  </style>
+</head>
+<body>
+  <main id="setup">
+    <h1>POLIFUSION CRM</h1>
+    <p>Falta configurar la dirección de la aplicación original.</p>
+    <p>En el archivo <code>config.js</code>, sustituya <code>PEGAR_AQUI_URL_WEB_APP</code> por la dirección completa de su aplicación de Google Apps Script, terminada en <code>/exec</code>.</p>
+    <p>Este paquete no modifica su CRM ni su base de datos.</p>
+  </main>
+  <iframe id="app" title="POLIFUSION CRM" allow="clipboard-read; clipboard-write; camera; microphone; geolocation"></iframe>
+  <script src="./config.js"></script>
+  <script>
+    const target = (window.POLIFUSION_CONFIG || {}).appUrl || "";
+    if (!/^https:\/\/script\.google\.com\/macros\/s\/[^/]+\/exec(?:\?.*)?$/.test(target)) {
+      document.getElementById("app").style.display = "none";
+      document.getElementById("setup").style.display = "block";
+    } else {
+      document.getElementById("app").src = target;
+    }
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(() => {}));
+    }
+  </script>
+</body>
+</html>
