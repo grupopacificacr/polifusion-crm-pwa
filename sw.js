@@ -1,6 +1,6 @@
 // Solo almacena el cascarón público de la PWA.
 // Nunca almacena páginas, sesiones ni información del CRM.
-const CACHE = "polifusion-shell-v1";
+const CACHE = "polifusion-shell-v2";
 const SHELL = ["./", "./index.html", "./config.js", "./manifest.webmanifest",
                "./icons/icon-192.png", "./icons/icon-512.png",
                "./icons/icon-maskable-512.png", "./icons/apple-touch-icon.png"];
