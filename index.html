@@ -1,49 +1,147 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="utf-8">
+  <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#102b46">
+
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="POLIFUSION CRM">
+
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
   <link rel="icon" href="./icons/icon-192.png">
-  <title>POLIFUSION CRM</title>
+
+  <title>POLIFUSION CRM MÓVIL</title>
+
   <style>
-    * { box-sizing: border-box; }
-    body { margin:0; min-height:100vh; display:grid; place-items:center; padding:24px;
-      background:#102b46; color:#fff; font:16px/1.5 system-ui,sans-serif; text-align:center; }
-    main { max-width:440px; }
-    h1 { font-size:25px; margin:0 0 12px; }
-    p { opacity:.9; }
-    a { display:inline-block; margin-top:14px; padding:14px 22px; border-radius:12px;
-      background:#f5c400; color:#102b46; font-weight:700; text-decoration:none; }
-    .small { font-size:13px; opacity:.7; }
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 22px;
+      background: #102b46;
+      color: white;
+      font-family: Arial, sans-serif;
+    }
+
+    main {
+      width: 100%;
+      max-width: 460px;
+      text-align: center;
+      background: #173b5b;
+      padding: 30px 22px;
+      border-radius: 24px;
+      box-shadow: 0 18px 50px #0003;
+    }
+
+    img {
+      width: 88px;
+      height: 88px;
+      border-radius: 20px;
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      font-size: 25px;
+      margin: 0 0 12px;
+    }
+
+    p {
+      line-height: 1.5;
+    }
+
+    .btn {
+      display: block;
+      margin: 22px auto 14px;
+      padding: 16px;
+      border-radius: 12px;
+      background: #f5c400;
+      color: #102b46;
+      font-weight: bold;
+      text-decoration: none;
+    }
+
+    .hint {
+      font-size: 13px;
+      opacity: .8;
+    }
+
+    #status {
+      font-size: 13px;
+      margin-top: 14px;
+    }
   </style>
 </head>
+
 <body>
+
   <main>
+    <img src="./icons/icon-192.png" alt="POLIFUSION CRM">
+
     <h1>POLIFUSION CRM</h1>
-    <p>Abriendo el CRM de forma segura…</p>
-    <p class="small">Si no abre automáticamente, utilice el botón.</p>
-    <a id="open" href="#">Abrir POLIFUSION CRM</a>
+
+    <p>Acceso móvil para el equipo comercial.</p>
+
+    <a class="btn" id="open" href="#">
+      ABRIR POLIFUSION CRM
+    </a>
+
+    <p class="hint">
+      Añada esta página a la pantalla de inicio
+      para acceder fácilmente desde su teléfono o tablet.
+    </p>
+
+    <div id="status"></div>
   </main>
+
   <script src="./config.js"></script>
+
   <script>
-    const target = (window.POLIFUSION_CONFIG || {}).appUrl || "";
-    const valid = /^https:\/\/script\.google\.com\/macros\/s\/[^/]+\/exec(?:\?.*)?$/.test(target);
-    const link = document.getElementById("open");
-    if (valid) {
-      link.href = target;
-      // Navegación de nivel superior: evita cookies/sesión de terceros dentro de iframe.
-      window.location.replace(target);
-    } else {
-      document.querySelector("main p").textContent =
-        "La dirección del CRM no está configurada. Revise config.js.";
-      link.style.display = "none";
-    }
+    (function () {
+
+      const target =
+        (window.POLIFUSION_CONFIG || {}).appUrl || "";
+
+      const link = document.getElementById("open");
+      const status = document.getElementById("status");
+
+      const valid =
+        /^https:\/\/script\.google\.com\/macros\/s\/[^/]+\/exec$/
+        .test(target);
+
+      if (valid) {
+        link.href = target;
+      } else {
+        link.removeAttribute("href");
+        link.style.opacity = ".5";
+        status.textContent =
+          "No se encontró la dirección del CRM.";
+      }
+
+      if ("serviceWorker" in navigator) {
+        window.addEventListener("load", function () {
+          navigator.serviceWorker.register("./sw.js")
+            .then(function () {
+              status.textContent =
+                "Aplicación preparada para acceso móvil.";
+            })
+            .catch(function () {
+              status.textContent =
+                "Puede abrir el CRM desde el botón.";
+            });
+        });
+      }
+
+    })();
   </script>
+
 </body>
 </html>
